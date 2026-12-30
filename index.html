@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Wanderly — discover beautiful places and travel inspiration.">
+<title>Wanderly — Find Your Somewhere</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f8f7f2;
+  --dark: #20251f;
+  --green: #526b50;
+  --muted: #77796f;
+  --white: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--green); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+  font-size: 13px;
+}
+
+.nav-links a:hover { color: var(--green); }
+
+.nav-cta {
+  background: var(--green);
+  color: white;
+  padding: 13px 23px;
+  border-radius: 30px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+  padding: 55px 0 75px;
+}
+
+.eyebrow {
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1.09;
+  letter-spacing: -2px;
+  font-weight: 500;
+}
+
+h1 em {
+  color: var(--green);
+  font-weight: 500;
+}
+
+.hero-description {
+  margin-top: 24px;
+  max-width: 410px;
+  line-height: 1.9;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  margin-top: 34px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  padding: 16px 26px;
+  border-radius: 35px;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  background: var(--dark);
+  transform: translateY(-3px);
+}
+
+.secondary-link {
+  font-size: 13px;
+  border-bottom: 1px solid var(--dark);
+  padding-bottom: 5px;
+}
+
+.hero-image {
+  height: 490px;
+  border-radius: 180px 180px 12px 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-image img {
+  height: 100%;
+  transition: transform .6s;
+}
+
+.hero-image:hover img { transform: scale(1.04); }
+
+.image-label {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  background: white;
+  padding: 13px 19px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+/* DESTINATIONS */
+
+.destinations {
+  background: #eeeee6;
+  padding: 95px 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 40px;
+  gap: 20px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.destination-card {
+  background: var(--bg);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.destination-card:hover {
+  transform: translateY(-7px);
+}
+
+.destination-card img {
+  height: 290px;
+}
+
+.card-content { padding: 22px; }
+
+.card-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.card-content p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 9px;
+  line-height: 1.7;
+}
+
+/* ABOUT */
+
+.about {
+  padding: 110px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.about-image {
+  height: 460px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.about-image img { height: 100%; }
+
+.about-text p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin: 22px 0;
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+  background: #dfe5d9;
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.newsletter h2 { font-size: 42px; }
+
+.newsletter p {
+  margin: 15px auto 25px;
+  color: #686f65;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.newsletter form {
+  display: flex;
+  max-width: 430px;
+  margin: auto;
+  gap: 8px;
+}
+
+.newsletter input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border: none;
+  border-radius: 30px;
+  outline: none;
+  font: inherit;
+}
+
+.newsletter button {
+  border: none;
+  background: var(--green);
+  color: white;
+  border-radius: 30px;
+  padding: 0 22px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+footer p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+footer a {
+  font-size: 12px;
+  margin-left: 15px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 760px) {
+  nav { height: 70px; }
+
+  .logo { font-size: 25px; }
+
+  .nav-links { gap: 0; }
+
+  .nav-links li:not(:last-child) { display: none; }
+
+  .nav-cta {
+    padding: 11px 17px;
+    font-size: 12px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 40px 0 65px;
+  }
+
+  h1 {
+    font-size: clamp(46px, 12vw, 65px);
+  }
+
+  .hero-image {
+    height: 380px;
+    border-radius: 150px 150px 10px 10px;
+  }
+
+  .destinations { padding: 70px 0; }
+
+  .section-heading {
+    display: block;
+  }
+
+  .destination-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .destination-card img { height: 260px; }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 75px 0;
+  }
+
+  .about-image { height: 350px; }
+
+  .newsletter { padding: 70px 20px; }
+
+  .newsletter h2 { font-size: 35px; }
+
+  .newsletter form {
+    flex-direction: column;
+  }
+
+  .newsletter input,
+  .newsletter button {
+    min-height: 50px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  footer a { margin: 0 8px; }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .hero { gap: 30px; }
+  .hero-image { height: 410px; }
+  .destination-card img { height: 230px; }
+  .about { gap: 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+  <nav>
+    <a class="logo" href="#">wander<span>ly.</span></a>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#about">Our story</a></li>
+      <li><a class="nav-cta" href="#newsletter">Explore more ↗</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="hero container" id="home">
+
+  <div>
+    <div class="eyebrow">✳ Discover the extraordinary</div>
+
+    <h1>
+      Find your<br>
+      next <em>somewhere.</em>
+    </h1>
+
+    <p class="hero-description">
+      Life is too short for ordinary journeys. Discover hidden
+      corners, unforgettable landscapes and places that make
+      you feel a little more alive.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#destinations" class="primary-btn">
+        Explore destinations ↗
+      </a>
+      <a href="#about" class="secondary-link">Our story</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"
+      alt="Beautiful mountain lake surrounded by nature">
+    <div class="image-label">01 / A world waiting for you</div>
+  </div>
+
+</section>
+
+<section class="destinations" id="destinations">
+<div class="container">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">Places worth getting lost in</div>
+      <h2>Dream a little further.</h2>
+      <p class="section-description">
+        Three destinations to put on your bucket list.
+      </p>
+    </div>
+    <a href="#newsletter" class="secondary-link">Get inspired ↗</a>
+  </div>
+
+  <div class="destination-grid">
+
+    <article class="destination-card">
+      <img
+        src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85"
+        alt="Santorini white architecture overlooking the sea">
+      <div class="card-content">
+        <h3>Santorini, Greece</h3>
+        <p>
+          Whitewashed villages, blue rooftops and sunsets
+          that turn the Aegean Sea into a painting.
+        </p>
+      </div>
+    </article>
+
+    <article class="destination-card">
+      <img
+        src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85"
+        alt="Tropical Bali landscape">
+      <div class="card-content">
+        <h3>Bali, Indonesia</h3>
+        <p>
+          Tropical forests, peaceful rice terraces and
+          a slower rhythm of life.
+        </p>
+      </div>
+    </article>
+
+    <article class="destination-card">
+      <img
+        src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85"
+        alt="Snow-covered mountain peaks">
+      <div class="card-content">
+        <h3>Swiss Alps, Switzerland</h3>
+        <p>
+          Alpine villages, crisp mountain air and
+          incredible views at every turn.
+        </p>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<section class="about container" id="about">
+
+  <div class="about-image">
+    <img
+      src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1100&q=85"
+      alt="Sunlight falling across a peaceful natural landscape">
+  </div>
+
+  <div class="about-text">
+    <div class="eyebrow">A little about us</div>
+    <h2>Travel more.<br>Notice everything.</h2>
+
+    <p>
+      Wanderly is a celebration of curiosity. We believe the
+      best journeys are not always about how far you go,
+      but about the moments you collect along the way.
+    </p>
+
+    <p>
+      From quiet mountain mornings to lively coastal towns,
+      we're here to inspire you to see the world differently
+      and make every journey meaningful.
+    </p>
+
+    <a href="#newsletter" class="primary-btn">
+      Join our journey ↗
+    </a>
+  </div>
+
+</section>
+
+<section class="newsletter" id="newsletter">
+  <div class="eyebrow">A little inspiration in your inbox</div>
+  <h2>Let's wander together.</h2>
+  <p>
+    Get travel inspiration, beautiful destinations and
+    stories worth sharing.
+  </p>
+
+  <form id="subscribeForm">
+    <input
+      type="email"
+      placeholder="Your email address"
+      aria-label="Email address"
+      required>
+    <button type="submit">Subscribe ↗</button>
+  </form>
+  <p id="message" aria-live="polite"></p>
+</section>
+</main>
+
+<footer class="container">
+  <div class="footer-inner">
+    <a class="logo" href="#">wander<span>ly.</span></a>
+    <p>© 2026 Wanderly. Made for the curious.</p>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#destinations">Explore</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('subscribeForm')
+.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  document.getElementById('message').textContent =
+    'Thanks for your interest! Connect this form to an email service to receive subscriptions.';
+
+  this.reset();
+});
+</script>
+
+</body>
+</html>
